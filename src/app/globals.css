@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg-primary: #ffffff;
+  --bg-surface: #f7f7f7;
+  --forest-green: #2c4c32;
+  --forest-green-dark: #223c27;
+  --amber-gold: #f5a623;
+  --text-charcoal: #1e2420;
+  --text-slate: #5a635d;
+  --border-subtle: #e7ebe8;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-primary: #0d1510;
+  --bg-surface: #152119;
+  --forest-green: #1d3622;
+  --forest-green-dark: #152919;
+  --amber-gold: #f5a623;
+  --text-charcoal: #f2f6f3;
+  --text-slate: #a7b5ac;
+  --border-subtle: #24362a;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-charcoal);
+  --color-forest: var(--forest-green);
+  --color-forest-dark: var(--forest-green-dark);
+  --color-amber: var(--amber-gold);
+  --color-surface: var(--bg-surface);
+  --color-slate: var(--text-slate);
+  --font-heading: var(--font-plus-jakarta), var(--font-outfit), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+  --font-script: var(--font-caveat), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-charcoal);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    transition: none;
+  }
+}
